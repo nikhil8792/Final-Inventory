@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= org.name %> Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container py-4">
+  <!-- Header Row with Title and Home Button -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary mb-0"><%= org.name %> Inventory Dashboard</h2>
+    <a href="/select" class="btn btn-outline-primary">🏠 Back to Organization</a>
+  </div>
+
+  <!-- Main Navigation Buttons -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <a href="/categories" class="btn btn-outline-primary w-100">Manage Categories</a>
+    </div>
+    <div class="col-md-4">
+      <a href="/stock" class="btn btn-outline-success w-100">Manage Stock</a>
+    </div>
+    <div class="col-md-4">
+      <a href="/issue" class="btn btn-outline-dark w-100">Issue Stock</a>
+    </div>
+    <div class="col-md-4">
+      <a href="/issue/logs" class="btn btn-outline-secondary w-100">View Issue Logs</a>
+    </div>
+    <div class="col-md-4">
+      <a href="/employees" class="btn btn-outline-secondary w-100">Manage Employees</a>
+    </div>
+  </div>
+
+  <!-- Low Stock Section -->
+  <div class="mb-5">
+    <h5 class="text-danger fw-bold mb-3">⚠️ Low Stock Items (Quantity < 5)</h5>
+
+    <% if (!hasAnyStock) { %>
+      <div class="alert alert-warning">No stock entries found.</div>
+    <% } else if (lowStockItems.length === 0) { %>
+      <div class="alert alert-success">All stock levels are sufficient.</div>
+    <% } else { %>
+      <table class="table table-sm table-bordered bg-white shadow-sm">
+        <thead class="table-light">
+          <tr>
+            <th>Category</th>
+            <th>Subcategory</th>
+            <th>Gender</th>
+            <th>Size</th>
+            <th>Quantity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% lowStockItems.forEach(item => { %>
+            <tr>
+              <td><%= item.category || '' %></td>
+              <td><%= item.subcategory || '-' %></td>
+              <td><%= item.gender || '-' %></td>
+              <td><%= item.size || '-' %></td>
+              <td class="text-danger fw-bold"><%= item.quantity %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</div>
+
+</body>
+</html>

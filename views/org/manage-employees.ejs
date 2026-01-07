@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manage Employees</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+ <div class="d-flex justify-content-between align-items-center mb-4">
+         <h2 class="mb-4 text-primary">Manage Employees</h2>
+    <a href="/dashboard" class="btn btn-outline-primary">🏠 Home</a>
+  </div>
+
+  <!-- Add New Employee -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <form action="/employees/add" method="POST" class="row g-3">
+        <div class="col-md-10">
+          <input type="text" name="name" placeholder="Employee Name" class="form-control" required>
+        </div>
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <table class="table table-bordered table-hover">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 80%;">Name</th>
+            <th style="width: 20%;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% employees.forEach(emp => { %>
+            <tr>
+              <td><%= emp.name %></td>
+              <td>
+                <div class="d-flex gap-2">
+                  <form action="/employees/edit/<%= emp.id %>" method="GET">
+                    <button class="btn btn-sm btn-warning">Edit</button>
+                  </form>
+                  <form action="/employees/delete/<%= emp.id %>" method="POST">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this employee?')">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <a href="/dashboard" class="btn btn-outline-dark mt-4">← Back to Dashboard</a>
+</div>
+</body>
+</html>

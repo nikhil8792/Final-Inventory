@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Manage Stock</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .section-card { margin-bottom: 30px; }
+  </style>
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+
+  
+    <div class="d-flex justify-content-between align-items-center mb-4">
+         <h2 class="mb-4 text-primary">Manage Stock</h2>
+    <a href="/dashboard" class="btn btn-outline-primary">🏠 Home</a>
+  </div>
+
+
+
+    <!-- Subcategory Section -->
+    <div class="card section-card">
+      <div class="card-header bg-info text-white">Manage Subcategories</div>
+      <div class="card-body">
+        <form class="row g-2 mb-3" method="POST" action="/stock/subcategory/add" data-no-reload>
+          <div class="col-md-4">
+            <select name="category_id" class="form-select" required>
+              <option value="">Select Category</option>
+              <% categories.forEach(cat => { %>
+                <option value="<%= cat.id %>"><%= cat.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <input name="name" class="form-control" placeholder="Subcategory Name" required>
+          </div>
+          <div class="col-md-4">
+            <button class="btn btn-primary">Add Subcategory</button>
+          </div>
+        </form>
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Subcategory</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% subcategories.forEach(sub => { %>
+              <tr>
+                <td><%= sub.category %></td>
+                <td><%= sub.name %></td>
+                <td>
+                  <form method="POST" action="/stock/subcategory/delete/<%= sub.id %>" class="d-inline" data-no-reload>
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete subcategory?')">Delete</button>
+                  </form>
+                  <form method="POST" action="/stock/subcategory/edit" class="d-inline" data-no-reload>
+                    <input type="hidden" name="id" value="<%= sub.id %>">
+                    <input type="text" name="name" value="<%= sub.name %>" required>
+                    <button class="btn btn-sm btn-warning">Edit</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Variant Section -->
+    <div class="card section-card">
+      <div class="card-header bg-secondary text-white">Manage Variants</div>
+      <div class="card-body">
+        <form class="row g-2 mb-3" method="POST" action="/stock/variant/add" data-no-reload>
+          <div class="col-md-3">
+            <select name="category_id" class="form-select" required>
+              <option value="">Category</option>
+              <% categories.forEach(cat => { %>
+                <option value="<%= cat.id %>"><%= cat.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <select name="subcategory_id" class="form-select">
+              <option value="">Subcategory (optional)</option>
+              <% subcategories.forEach(sub => { %>
+                <option value="<%= sub.id %>"><%= sub.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select name="gender_id" class="form-select">
+              <option value="">Gender</option>
+              <% genders.forEach(g => { %>
+                <option value="<%= g.id %>"><%= g.label %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select name="size_id" class="form-select">
+              <option value="">Size</option>
+              <% sizes.forEach(s => { %>
+                <option value="<%= s.id %>"><%= s.label %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-primary w-100">Add Variant</button>
+          </div>
+        </form>
+
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Subcategory</th>
+              <th>Gender</th>
+              <th>Size</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% variants.forEach(v => { %>
+              <tr>
+                <td><%= v.category %></td>
+                <td><%= v.subcategory || '-' %></td>
+                <td><%= v.gender || '-' %></td>
+                <td><%= v.size || '-' %></td>
+                <td>
+                  <form method="POST" action="/stock/variant/delete/<%= v.id %>" class="d-inline" data-no-reload>
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Delete variant?')">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Stock Section -->
+    <div class="card section-card">
+      <div class="card-header bg-success text-white">Stock Overview</div>
+      <div class="card-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Subcategory</th>
+              <th>Gender</th>
+              <th>Size</th>
+              <th>Quantity</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% stockData.forEach(item => { %>
+              <tr>
+                <td><%= item.category %></td>
+                <td><%= item.subcategory || '-' %></td>
+                <td><%= item.gender || '-' %></td>
+                <td><%= item.size || '-' %></td>
+                <td><%= item.quantity %></td>
+                <td>
+                  <form method="POST" action="/stock/update" class="d-flex gap-2" data-no-reload>
+                    <input type="hidden" name="variant_id" value="<%= item.variant_id %>">
+                    <input type="number" name="quantity" class="form-control" min="1" required style="width: 80px;">
+                    <button name="action" value="add" class="btn btn-sm btn-outline-success">Add</button>
+                    <button name="action" value="remove" class="btn btn-sm btn-outline-danger">Remove</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+  </div>
+
+  <iframe name="hiddenFrame" style="display:none;"></iframe>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('form[data-no-reload]').forEach(form => {
+        form.setAttribute('target', 'hiddenFrame');
+        form.addEventListener('submit', () => {
+          setTimeout(() => location.reload(), 400);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

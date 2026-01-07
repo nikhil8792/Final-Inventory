@@ -1,0 +1,26 @@
+/* variants.css */
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.table th, .table td {
+  vertical-align: middle;
+}
+
+.alert {
+  font-size: 0.95rem;
+}
+
+button {
+  min-width: 75px;
+}
+
+.modal-content {
+  border-radius: 10px;
+}
+
+select, input[type="text"] {
+  font-size: 0.95rem;
+}
